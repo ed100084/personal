@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 28px 32px; font-family: var(--font-sans); color: var(--ink); }
+  .row { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; font-size: 13px; }
+  .row .swatch { flex: 1; height: 1px; background: var(--rule); }
+  .row .swatch.emph { height: 2px; background: var(--ink); }
+  .row .meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-width: 220px; }
+  .sec { border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--font-serif); color: var(--faint); font-size: 20px; }
+  .sec::before, .sec::after { content: ''; height: 1px; background: var(--rule); flex: 1; }
+  h4 { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 20px; }
+</style></head><body>
+  <h4>Rules & section breaks</h4>
+  <div class="row"><div class="meta">1px solid Rule · default</div><div class="swatch"></div></div>
+  <div class="row"><div class="meta">2px solid Ink · emphasis</div><div class="swatch emph"></div></div>
+  <div class="sec">§</div>
+  <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:center;margin-top:8px">section-break · centred § between rules</div>
+</body></html>

@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Slash — Design System tokens
+   Editorial minimal. Warm paper, cool ink, restrained accents.
+   ========================================================================== */
+
+/* -- Fonts ---------------------------------------------------------------- */
+/* Loaded from Google Fonts. Swap to local files in fonts/ if licenses are
+   acquired later. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+TC:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ----- Colour — core ------------------------------------------------- */
+  --ink:         #111418;
+  --ink-2:       #2A2D33;   /* secondary near-black text */
+  --paper:       #F8F5EF;
+  --paper-plus:  #FFFDF8;   /* cards, elevated surfaces */
+  --paper-warm:  #F0EADD;   /* hover fill for list rows */
+  --rule:        #E6DFD2;
+  --muted:       #6B6B6A;
+  --faint:       #9A9792;
+
+  /* ----- Colour — accents --------------------------------------------- */
+  --accent-ink:  #1F3A5F;   /* editorial blue — links, inline emphasis */
+  --accent-mark: #B7361E;   /* brick red — the ／ mark, one opinion eyebrow per view */
+
+  /* ----- Semantic ----------------------------------------------------- */
+  --fg-1:        var(--ink);
+  --fg-2:        var(--ink-2);
+  --fg-3:        var(--muted);
+  --fg-4:        var(--faint);
+  --bg-1:        var(--paper);
+  --bg-2:        var(--paper-plus);
+  --bg-hover:    var(--paper-warm);
+  --border-1:    var(--rule);
+  --border-2:    var(--ink);
+  --link:        var(--accent-ink);
+  --link-visited:#3A4A6A;
+  --focus-ring:  var(--accent-ink);
+
+  /* Used only in code blocks / callouts, no UI semantics */
+  --warn-bg:     #F7EDD4;
+  --warn-fg:     #5E4A14;
+
+  /* ----- Typography — families --------------------------------------- */
+  --font-serif:  'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
+  --font-sans:   'Inter', 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* ----- Typography — weights ---------------------------------------- */
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semibold: 600;
+  --w-bold:    700;
+
+  /* ----- Type scale (px) --------------------------------------------- */
+  /* Semantic, role-based. Not a modular scale — the editorial feel is
+     achieved by big jumps between display and body. */
+  --fs-display-xl: 72px;  /* masthead hero only */
+  --fs-display-l:  56px;  /* essay article titles */
+  --fs-display-m:  40px;  /* section openers */
+  --fs-h1:         32px;
+  --fs-h2:         24px;
+  --fs-h3:         20px;
+  --fs-body:       17px;  /* article body */
+  --fs-body-ui:    16px;  /* UI default */
+  --fs-small:      14px;
+  --fs-meta:       13px;  /* mono metadata */
+  --fs-eyebrow:    12px;  /* small-caps section labels */
+
+  /* ----- Line heights ------------------------------------------------ */
+  --lh-display: 1.08;
+  --lh-heading: 1.2;
+  --lh-body:    1.65;
+  --lh-tight:   1.35;
+  --lh-mono:    1.5;
+
+  /* ----- Letter-spacing --------------------------------------------- */
+  --ls-display: -0.01em;
+  --ls-heading: -0.005em;
+  --ls-eyebrow: 0.14em;
+  --ls-mono:    0;
+
+  /* ----- Spacing (4px base) ----------------------------------------- */
+  --s-0:  0;
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --s-10: 128px;
+
+  /* ----- Layout widths --------------------------------------------- */
+  --w-prose:   640px;
+  --w-content: 960px;
+  --w-shell:   1120px;
+
+  /* ----- Radii ----------------------------------------------------- */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+
+  /* ----- Borders / rules ------------------------------------------- */
+  --stroke-hair:  1px;
+  --stroke-emph:  2px;
+
+  /* ----- "Shadows" (flat, hairline-based) -------------------------- */
+  --shadow-paper: 0 1px 0 var(--rule);
+  --shadow-card:  0 2px 0 var(--rule), 0 0 0 1px var(--rule);
+
+  /* ----- Motion ---------------------------------------------------- */
+  --ease:         cubic-bezier(.2, .0, .0, 1);
+  --dur-fast:    120ms;
+  --dur-base:    180ms;
+  --dur-slow:    400ms;
+}
+
+/* ==========================================================================
+   Base element styling — semantic defaults
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-ui);
+  line-height: var(--lh-body);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ----- Headings — serif, tight ------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--fg-1);
+  margin: 0 0 var(--s-4);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-heading); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-body); font-weight: var(--w-semibold); }
+
+/* ----- Display roles ----------------------------------------------- */
+.display-xl,
+.display-l,
+.display-m {
+  font-family: var(--font-serif);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-display);
+  color: var(--fg-1);
+  margin: 0;
+  text-wrap: balance;
+}
+.display-xl { font-size: var(--fs-display-xl); }
+.display-l  { font-size: var(--fs-display-l); }
+.display-m  { font-size: var(--fs-display-m); }
+
+/* ----- Body prose -------------------------------------------------- */
+p {
+  margin: 0 0 1em;
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+.prose {
+  font-size: var(--fs-body);
+  max-width: var(--w-prose);
+  color: var(--fg-1);
+}
+.prose p + p { margin-top: 0.9em; }
+
+/* ----- Links ------------------------------------------------------- */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease);
+}
+a:hover { text-decoration-thickness: 2px; }
+a:visited { color: var(--link-visited); }
+a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-1);
+}
+
+/* Ink-coloured "stealth" link — for titles in lists */
+a.a-ink {
+  color: var(--fg-1);
+  text-decoration: none;
+}
+a.a-ink:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+
+/* ----- Small-caps eyebrow ------------------------------------------ */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.eyebrow--mark { color: var(--accent-mark); }
+
+/* ----- Mono metadata ---------------------------------------------- */
+.meta, code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--fg-3);
+}
+code {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-2);
+  padding: 1px 6px;
+  color: var(--fg-2);
+}
+
+/* ----- Rule / divider ---------------------------------------------- */
+hr {
+  border: 0;
+  border-top: var(--stroke-hair) solid var(--border-1);
+  margin: var(--s-7) 0;
+}
+
+/* ----- Blockquote / pull quote ------------------------------------ */
+blockquote {
+  margin: var(--s-6) 0;
+  padding-left: var(--s-5);
+  border-left: var(--stroke-emph) solid var(--fg-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  color: var(--fg-1);
+}
+
+/* ----- Selection --------------------------------------------------- */
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   Component primitives — used across preview cards and the UI kit
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 40px;
+  padding: 0 var(--s-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-ui);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+  user-select: none;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--primary:hover  { background: #000; }
+.btn--primary:active { transform: translateY(1px); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--fg-1);
+  border-color: var(--border-1);
+}
+.btn--ghost:hover  { background: var(--bg-hover); }
+.btn--ghost:active { border-color: var(--ink); }
+
+.btn--link {
+  background: transparent;
+  color: var(--link);
+  padding: 0;
+  height: auto;
+  text-decoration: underline;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-3);
+  background: transparent;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-1);
+}
+.chip--solid {
+  background: var(--bg-2);
+  color: var(--fg-2);
+}
+
+.input {
+  height: 40px;
+  padding: 0 var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-ui);
+  color: var(--fg-1);
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-1);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.input:focus {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-1);
+  padding: var(--s-5);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-1);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Utility classes
+   ========================================================================== */
+.stack > * + * { margin-top: var(--s-3); }
+.stack-lg > * + * { margin-top: var(--s-5); }
+.row { display: flex; align-items: center; gap: var(--s-3); }
+.muted { color: var(--fg-3); }
+.faint { color: var(--fg-4); }
+.mono  { font-family: var(--font-mono); font-size: var(--fs-meta); }
+.serif { font-family: var(--font-serif); }
+.sans  { font-family: var(--font-sans); }
+.center { text-align: center; }
+.w-prose   { max-width: var(--w-prose); }
+.w-content { max-width: var(--w-content); }
+.w-shell   { max-width: var(--w-shell); }

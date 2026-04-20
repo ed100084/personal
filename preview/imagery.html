@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 28px 32px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .frame { aspect-ratio: 3/2; background: var(--ink); position: relative; overflow: hidden; border-radius: 2px; }
+  .frame.treated { filter: grayscale(1) contrast(0.95) sepia(0.08) brightness(1.02); }
+  .frame .bg { position: absolute; inset: 0; background: linear-gradient(135deg, #2a2d33 0%, #111418 50%, #F8F5EF 50%, #F0EADD 100%); }
+  .frame.paper .bg { background: linear-gradient(180deg, #F0EADD 0%, #F8F5EF 100%); }
+  .frame.arch .bg { background: radial-gradient(circle at 30% 60%, #2A2D33 0%, #111418 70%); }
+  .label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .label strong { display: block; font-family: var(--font-sans); font-size: 12px; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+</style></head><body>
+  <div class="grid">
+    <div>
+      <div class="frame treated"><div class="bg"></div></div>
+      <div class="label"><strong>Duotone — shadows→ink, highlights→paper</strong>filter: grayscale contrast sepia</div>
+    </div>
+    <div>
+      <div class="frame paper treated"><div class="bg"></div></div>
+      <div class="label"><strong>Warm, muted, documentary</strong>film-like · no saturation boost</div>
+    </div>
+    <div>
+      <div class="frame arch treated"><div class="bg"></div></div>
+      <div class="label"><strong>Environmental subjects</strong>architecture · equipment · notes</div>
+    </div>
+  </div>
+</body></html>

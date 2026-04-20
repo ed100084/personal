@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 28px 32px; font-family: var(--font-sans); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .demo { background: var(--paper-plus); border: 1px solid var(--rule); height: 96px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+  .label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .label strong { color: var(--ink); font-size: 12px; font-family: var(--font-sans); font-weight: 500; display: block; margin-bottom: 2px; }
+  h4 { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 20px; }
+  .shadow-card { box-shadow: 0 2px 0 var(--rule), 0 0 0 1px var(--rule); border: 0; }
+  .shadow-paper { box-shadow: 0 1px 0 var(--rule); border: 0; }
+</style></head><body>
+  <h4>Corner radii · Shadow (flat hairline system)</h4>
+  <div class="grid">
+    <div>
+      <div class="demo" style="border-radius:0">radius-0</div>
+      <div class="label"><strong>--radius-0</strong>0 · 預設</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius:2px">radius-1</div>
+      <div class="label"><strong>--radius-1</strong>2px · 按鈕 / chip / 欄位</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius:4px">radius-2</div>
+      <div class="label"><strong>--radius-2</strong>4px · code 區塊</div>
+    </div>
+    <div>
+      <div class="demo shadow-paper">shadow-paper</div>
+      <div class="label"><strong>--shadow-paper</strong>0 1px 0 rule · sticky 頂欄</div>
+    </div>
+    <div>
+      <div class="demo shadow-card">shadow-card</div>
+      <div class="label"><strong>--shadow-card</strong>雙層 hairline · 訂閱區塊</div>
+    </div>
+    <div>
+      <div class="demo" style="border:0;background:transparent;color:var(--faint)">— none —</div>
+      <div class="label"><strong>預設</strong>靠留白與線條，不靠陰影</div>
+    </div>
+  </div>
+</body></html>

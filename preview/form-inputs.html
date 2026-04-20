@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 28px 32px; }
+  .row { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-width: 90px; }
+  .input { width: 260px; }
+  .input:focus { outline: none; }
+  .textarea { width: 260px; height: 72px; padding: 10px 12px; font-family: var(--font-sans); font-size: 15px; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 2px; color: var(--ink); resize: none; }
+  .textarea:focus { outline: none; border-color: var(--ink); }
+</style></head><body>
+  <div class="row"><div class="label">default</div><input class="input" placeholder="your@email.com"/></div>
+  <div class="row"><div class="label">focused</div><input class="input" value="slash410@gmail.com" style="border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);outline:none"/></div>
+  <div class="row"><div class="label">search</div><input class="input" placeholder="搜尋文章、標籤…"/></div>
+  <div class="row"><div class="label">textarea</div><textarea class="textarea" placeholder="想說的話 (可選)"></textarea></div>
+</body></html>

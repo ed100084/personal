@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 2px; padding: 24px; }
+  .card h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; margin: 0 0 8px; color: var(--ink); letter-spacing: -0.005em; line-height: 1.25; }
+  .card .meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .card p { font-size: 14px; line-height: 1.6; color: var(--fg-2); margin: 0; }
+  .note { font-family: var(--font-mono); font-size: 10px; color: var(--faint); margin-top: 14px; text-transform: uppercase; letter-spacing: 0.14em; }
+  .subscribe { box-shadow: 0 2px 0 var(--rule), 0 0 0 1px var(--rule); border: 0; }
+  .subscribe .title { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--ink); margin: 0 0 8px; }
+  .subscribe .sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+  .inline { display: flex; gap: 8px; }
+  .inline input { flex: 1; height: 36px; padding: 0 12px; font-family: var(--font-sans); font-size: 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; }
+  .inline button { height: 36px; padding: 0 14px; background: var(--ink); color: var(--paper); border: 0; border-radius: 2px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer;}
+</style></head><body>
+  <div>
+    <div class="card">
+      <div class="meta">Essay · 2026.04.12 · 10 min</div>
+      <h3>當 HIS 上雲：一個為期十八個月的遷移筆記</h3>
+      <p>不是關於雲端多好用的故事。是關於治理、採購流程，以及中階主管在零停機承諾下睡著的故事。</p>
+    </div>
+    <div class="note">Default card · 1px rule · no shadow</div>
+  </div>
+  <div>
+    <div class="card subscribe">
+      <div class="title">訂閱 Slash 的通訊</div>
+      <p class="sub">每月一封。醫療 IT、資安治理、雲端架構。無追蹤、可一鍵退訂。</p>
+      <div class="inline">
+        <input placeholder="your@email.com"/>
+        <button>訂閱</button>
+      </div>
+    </div>
+    <div class="note">Elevated card · shadow-card (flat hairline)</div>
+  </div>
+</body></html>

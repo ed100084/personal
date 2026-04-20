@@ -1,0 +1,23 @@
+# .gitignore for the Slash personal-site project
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node (if/when you convert to a build pipeline)
+node_modules/
+dist/
+.next/
+.astro/
+.cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
